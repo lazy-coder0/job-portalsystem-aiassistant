@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💼 Job Portal Assistant - AI Career Companion</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="bg-animation">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+
+  <!-- Side Navigation Drawer -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="logo-section">
+        <i class="fas fa-briefcase logo-icon"></i>
+        <div>
+          <h2>Job Portal</h2>
+          <p>AI Career Assistant</p>
+        </div>
+      </div>
+      <button class="close-drawer" id="close-drawer">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <div class="profile-section">
+        <div class="profile-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <h3 id="user-name">Career Seeker</h3>
+        <p id="user-email">Let's build your future!</p>
+      </div>
+
+      <div class="drawer-menu">
+        <a href="#" class="drawer-item active" data-section="chat">
+          <i class="fas fa-comments"></i>
+          <span>AI Assistant</span>
+        </a>
+        <a href="#" class="drawer-item" data-section="resume">
+          <i class="fas fa-file-alt"></i>
+          <span>Resume Builder</span>
+        </a>
+        <a href="#" class="drawer-item" data-section="jobs">
+          <i class="fas fa-search"></i>
+          <span>Job Search</span>
+        </a>
+        <a href="#" class="drawer-item" data-section="interview">
+          <i class="fas fa-user-tie"></i>
+          <span>Interview Prep</span>
+        </a>
+        <a href="#" class="drawer-item" data-section="skills">
+          <i class="fas fa-graduation-cap"></i>
+          <span>Skill Development</span>
+        </a>
+        <a href="#" class="drawer-item" data-section="salary">
+          <i class="fas fa-dollar-sign"></i>
+          <span>Salary Insights</span>
+        </a>
+        <a href="#" class="drawer-item" data-section="applications">
+          <i class="fas fa-clipboard-list"></i>
+          <span>My Applications</span>
+        </a>
+      </div>
+
+      <div class="drawer-stats">
+        <div class="stat-card" onclick="showCareerScore()" style="cursor: pointer;">
+          <i class="fas fa-chart-line"></i>
+          <div>
+            <h4>Career Score</h4>
+            <p id="career-score">85/100</p>
+          </div>
+        </div>
+        <div class="stat-card" onclick="showApplications()" style="cursor: pointer;">
+          <i class="fas fa-trophy"></i>
+          <div>
+            <h4>Applications</h4>
+            <p id="active-applications">12 Active</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="menu-btn" id="menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="header-title">
+        <i class="fas fa-briefcase"></i>
+        <h1>Job Portal Assistant</h1>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" title="Notifications" id="notifications-btn">
+          <i class="fas fa-bell"></i>
+          <span class="badge" id="notification-badge">3</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" title="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Notifications Dropdown -->
+    <div class="notifications-dropdown hidden" id="notifications-dropdown">
+      <div class="notifications-header">
+        <h3><i class="fas fa-bell"></i> Notifications</h3>
+        <button class="mark-read-btn" onclick="markAllRead()">Mark all as read</button>
+      </div>
+      <div class="notifications-list" id="notifications-list">
+        <!-- Notifications will be loaded here -->
+      </div>
+      <div class="notifications-footer">
+        <button onclick="viewAllNotifications()">View All Notifications</button>
+      </div>
+    </div>
+
+    <!-- Chat Section -->
+    <section id="chat-section" class="section active">
+      <div class="section-header">
+        <div>
+          <h2><i class="fas fa-robot"></i> AI Career Assistant</h2>
+          <p>Get personalized career guidance powered by AI</p>
+        </div>
+        <button class="action-btn" onclick="clearChat()">
+          <i class="fas fa-trash"></i> Clear Chat
+        </button>
+      </div>
+
+      <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <div class="welcome-card">
+            <div class="welcome-icon">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <h2>👋 Welcome to Your AI Career Companion!</h2>
+            <p class="welcome-subtitle">I'm your personal career advisor, powered by advanced AI. I can help you with:</p>
+            
+            <div class="feature-grid">
+              <div class="feature-item clickable" onclick="askQuestion('How can you help me optimize my resume for ATS systems?')">
+                <i class="fas fa-file-alt"></i>
+                <span>Resume Optimization</span>
+              </div>
+              <div class="feature-item clickable" onclick="askQuestion('What are the most effective job search strategies I should use?')">
+                <i class="fas fa-search"></i>
+                <span>Job Search Strategy</span>
+              </div>
+              <div class="feature-item clickable" onclick="askQuestion('Can you coach me for upcoming job interviews?')">
+                <i class="fas fa-comment-dots"></i>
+                <span>Interview Coaching</span>
+              </div>
+              <div class="feature-item clickable" onclick="askQuestion('How can I advance my career and grow professionally?')">
+                <i class="fas fa-chart-line"></i>
+                <span>Career Growth</span>
+              </div>
+              <div class="feature-item clickable" onclick="askQuestion('What are the best strategies for salary negotiation?')">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Salary Negotiation</span>
+              </div>
+              <div class="feature-item clickable" onclick="askQuestion('Which skills should I develop to advance my career?')">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Skill Development</span>
+              </div>
+            </div>
+
+            <div class="quick-questions">
+              <p class="quick-title">💡 Quick Start:</p>
+              <button class="quick-btn" onclick="askQuestion('How do I create an ATS-friendly resume?')">
+                <i class="fas fa-file-word"></i> Perfect Resume
+              </button>
+              <button class="quick-btn" onclick="askQuestion('What are the best job search strategies in 2025?')">
+                <i class="fas fa-briefcase"></i> Job Search Tips
+              </button>
+              <button class="quick-btn" onclick="askQuestion('How to prepare for technical interviews?')">
+                <i class="fas fa-code"></i> Interview Prep
+              </button>
+              <button class="quick-btn" onclick="askQuestion('How to negotiate a better salary?')">
+                <i class="fas fa-hand-holding-usd"></i> Salary Tips
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-input-container">
+          <div class="input-wrapper">
+            <textarea id="user-input" placeholder="Ask me anything about your career journey..." rows="1"></textarea>
+            <button id="send-btn" class="send-btn">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+          <div class="input-footer">
+            <span class="input-hint"><i class="fas fa-lightbulb"></i> Press Enter to send, Shift+Enter for new line</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Builder Section -->
+    <section id="resume-section" class="section">
+      <div class="section-header">
+        <div>
+          <h2><i class="fas fa-file-alt"></i> AI-Powered Resume Builder</h2>
+          <p>Create professional, ATS-friendly resumes in minutes</p>
+        </div>
+        <button class="action-btn" onclick="loadTemplate()">
+          <i class="fas fa-magic"></i> Load Template
+        </button>
+      </div>
+
+      <div class="resume-builder-container">
+        <div class="builder-sidebar">
+          <h3><i class="fas fa-th-list"></i> Resume Sections</h3>
+          <div class="section-checklist">
+            <label class="checkbox-item">
+              <input type="checkbox" checked> Personal Info
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" checked> Professional Summary
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" checked> Work Experience
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" checked> Education
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" checked> Skills
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox"> Certifications
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox"> Projects
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox"> Languages
+            </label>
+          </div>
+        </div>
+
+        <div class="builder-main">
+          <div class="resume-form">
+            <div class="form-section">
+              <h3><i class="fas fa-user"></i> Personal Information</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="resume-name">Full Name *</label>
+                  <input type="text" id="resume-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                  <label for="resume-email">Email *</label>
+                  <input type="email" id="resume-email" placeholder="john@example.com">
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="resume-phone">Phone</label>
+                  <input type="tel" id="resume-phone" placeholder="+1 234 567 8900">
+                </div>
+                <div class="form-group">
+                  <label for="resume-location">Location</label>
+                  <input type="text" id="resume-location" placeholder="New York, USA">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><i class="fas fa-briefcase"></i> Professional Details</h3>
+              <div class="form-group">
+                <label for="resume-title">Target Job Title *</label>
+                <input type="text" id="resume-title" placeholder="Senior Software Engineer" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="resume-skills">Skills (comma-separated)</label>
+                <input type="text" id="resume-skills" placeholder="JavaScript, Python, React, Node.js, AWS, Docker">
+              </div>
+              
+              <div class="form-group">
+                <label for="resume-experience">Work Experience</label>
+                <textarea id="resume-experience" placeholder="Describe your work experience, achievements, and responsibilities..." rows="6"></textarea>
+              </div>
+            </div>
+            
+            <button class="primary-btn large-btn" onclick="generateResume()">
+              <i class="fas fa-wand-magic-sparkles"></i> Generate AI Resume
+            </button>
+          </div>
+          
+          <div id="resume-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Job Search Section -->
+    <section id="jobs-section" class="section">
+      <div class="section-header">
+        <div>
+          <h2><i class="fas fa-search"></i> Job Search</h2>
+          <p>Find your dream job with AI-powered recommendations</p>
+        </div>
+        <button class="action-btn" onclick="saveSearch()">
+          <i class="fas fa-bookmark"></i> Save Search
+        </button>
+      </div>
+
+      <div class="job-search-container">
+        <div class="search-card">
+          <div class="search-bar-advanced">
+            <div class="search-input-group">
+              <i class="fas fa-search"></i>
+              <input type="text" id="job-search-input" placeholder="Job title, keywords, or company">
+            </div>
+            <div class="search-input-group">
+              <i class="fas fa-map-marker-alt"></i>
+              <input type="text" id="location-input" placeholder="City, state, or remote">
+            </div>
+            <button class="search-btn" id="job-search-btn">
+              <i class="fas fa-search"></i> Search Jobs
+            </button>
+          </div>
+
+          <div class="filter-chips">
+            <h4><i class="fas fa-filter"></i> Filters:</h4>
+            <div class="chips-container">
+              <button class="chip">
+                <i class="fas fa-briefcase"></i> Full Time
+              </button>
+              <button class="chip">
+                <i class="fas fa-laptop-house"></i> Remote
+              </button>
+              <button class="chip">
+                <i class="fas fa-clock"></i> Part Time
+              </button>
+              <button class="chip">
+                <i class="fas fa-calendar-check"></i> Contract
+              </button>
+              <button class="chip active">
+                <i class="fas fa-star"></i> All Jobs
+              </button>
+            </div>
+          </div>
+
+          <div class="advanced-filters">
+            <div class="filter-group-inline">
+              <label><i class="fas fa-chart-line"></i> Experience</label>
+              <select id="experience-filter">
+                <option value="">All Levels</option>
+                <option value="entry">Entry Level (0-2 years)</option>
+                <option value="mid">Mid Level (3-5 years)</option>
+                <option value="senior">Senior Level (5+ years)</option>
+                <option value="lead">Lead/Manager</option>
+              </select>
+            </div>
+
+            <div class="filter-group-inline">
+              <label><i class="fas fa-dollar-sign"></i> Salary Range</label>
+              <select id="salary-filter">
+                <option value="">Any Salary</option>
+                <option value="0-50k">$0 - $50k</option>
+                <option value="50k-100k">$50k - $100k</option>
+                <option value="100k-150k">$100k - $150k</option>
+                <option value="150k+">$150k+</option>
+              </select>
+            </div>
+
+            <div class="filter-group-inline">
+              <label><i class="fas fa-building"></i> Company Size</label>
+              <select id="company-size-filter">
+                <option value="">Any Size</option>
+                <option value="startup">Startup (1-50)</option>
+                <option value="small">Small (51-200)</option>
+                <option value="medium">Medium (201-1000)</option>
+                <option value="large">Large (1000+)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="job-results"></div>
+      </div>
+    </section>
+
+    <!-- Interview Prep Section -->
+    <section id="interview-section" class="section">
+      <div class="section-header">
+        <div>
+          <h2><i class="fas fa-user-tie"></i> Interview Preparation</h2>
+          <p>Master your interviews with AI-powered practice questions</p>
+        </div>
+        <button class="action-btn" onclick="startMockInterview()">
+          <i class="fas fa-video"></i> Mock Interview
+        </button>
+      </div>
+
+      <div class="interview-prep-container">
+        <div class="prep-categories">
+          <div class="category-card" onclick="getInterviewQuestions('technical')">
+            <div class="category-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3>Technical</h3>
+            <p>Coding, system design, algorithms</p>
+            <button class="category-btn">Get Questions <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="category-card" onclick="getInterviewQuestions('behavioral')">
+            <div class="category-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Behavioral</h3>
+            <p>STAR method, soft skills</p>
+            <button class="category-btn">Get Questions <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="category-card" onclick="getInterviewQuestions('hr')">
+            <div class="category-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3>HR Round</h3>
+            <p>Common HR questions</p>
+            <button class="category-btn">Get Questions <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="category-card" onclick="getInterviewQuestions('leadership')">
+            <div class="category-icon">
+              <i class="fas fa-crown"></i>
+            </div>
+            <h3>Leadership</h3>
+            <p>Management, decision-making</p>
+            <button class="category-btn">Get Questions <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="interview-tips">
+          <h3><i class="fas fa-lightbulb"></i> Pro Tips for Success</h3>
+          <div class="tips-grid">
+            <div class="tip-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Research the company thoroughly</span>
+            </div>
+            <div class="tip-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Practice the STAR method</span>
+            </div>
+            <div class="tip-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Prepare questions for interviewer</span>
+            </div>
+            <div class="tip-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Dress professionally</span>
+            </div>
+            <div class="tip-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Follow up with thank you email</span>
+            </div>
+            <div class="tip-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Practice mock interviews</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="interview-questions"></div>
+      </div>
+    </section>
+
+    <!-- Skills Development Section -->
+    <section id="skills-section" class="section">
+      <div class="section-header">
+        <div>
+          <h2><i class="fas fa-graduation-cap"></i> Skill Development</h2>
+          <p>Upskill and stay competitive in the job market</p>
+        </div>
+      </div>
+
+      <div class="skills-container">
+        <div class="skills-hero">
+          <h3>🚀 What skills should you learn next?</h3>
+          <p>Let AI analyze your profile and recommend trending skills</p>
+          <button class="primary-btn large-btn" onclick="askQuestion('What are the most in-demand tech skills in 2025?')">
+            <i class="fas fa-brain"></i> Get AI Recommendations
+          </button>
+        </div>
+
+        <div class="trending-skills">
+          <h3><i class="fas fa-fire"></i> Trending Skills 2025</h3>
+          <div class="skills-grid">
+            <div class="skill-badge hot" onclick="switchToChat(); askQuestion('How can I learn AI & Machine Learning? What are the best resources and career paths?')">
+              <i class="fas fa-robot"></i>
+              <span>AI & Machine Learning</span>
+            </div>
+            <div class="skill-badge" onclick="switchToChat(); askQuestion('How do I get started with Cloud Computing? Which certifications should I pursue?')">
+              <i class="fas fa-cloud"></i>
+              <span>Cloud Computing</span>
+            </div>
+            <div class="skill-badge hot" onclick="switchToChat(); askQuestion('What skills do I need for a career in Cybersecurity? How do I break into this field?')">
+              <i class="fas fa-shield-alt"></i>
+              <span>Cybersecurity</span>
+            </div>
+            <div class="skill-badge" onclick="switchToChat(); askQuestion('Which mobile development frameworks should I learn? React Native, Flutter, or native development?')">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobile Development</span>
+            </div>
+            <div class="skill-badge" onclick="switchToChat(); askQuestion('How can I transition into Data Science? What programming languages and tools should I learn?')">
+              <i class="fas fa-database"></i>
+              <span>Data Science</span>
+            </div>
+            <div class="skill-badge hot" onclick="switchToChat(); askQuestion('What is DevOps and how can I become a DevOps engineer? What tools should I master?')">
+              <i class="fas fa-network-wired"></i>
+              <span>DevOps</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Salary Insights Section -->
+    <section id="salary-section" class="section">
+      <div class="section-header">
+        <div>
+          <h2><i class="fas fa-dollar-sign"></i> Salary Insights</h2>
+          <p>Know your worth and negotiate confidently</p>
+        </div>
+      </div>
+
+      <div class="salary-container">
+        <div class="salary-hero">
+          <h3>💰 Get Personalized Salary Insights</h3>
+          <p>Ask our AI about salary ranges, negotiation tactics, and market rates</p>
+          <div class="salary-quick-btns">
+            <button class="primary-btn" onclick="switchToChat(); askQuestion('What is the average salary for a Software Engineer in the USA in 2025?')">
+              <i class="fas fa-search-dollar"></i> Check Salary Range
+            </button>
+            <button class="primary-btn" onclick="switchToChat(); askQuestion('How do I negotiate a better salary offer? Give me specific tactics and scripts.')">
+              <i class="fas fa-comments-dollar"></i> Negotiation Tips
+            </button>
+          </div>
+        </div>
+
+        <div class="salary-tips-grid">
+          <div class="salary-tip-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Research Market Rates</h4>
+            <p>Know the industry standards for your role and location</p>
+          </div>
+          <div class="salary-tip-card">
+            <i class="fas fa-trophy"></i>
+            <h4>Highlight Your Value</h4>
+            <p>Quantify your achievements and unique skills</p>
+          </div>
+          <div class="salary-tip-card">
+            <i class="fas fa-handshake"></i>
+            <h4>Negotiate Professionally</h4>
+            <p>Be confident but flexible in your approach</p>
+          </div>
+          <div class="salary-tip-card">
+            <i class="fas fa-gift"></i>
+            <h4>Consider Total Package</h4>
+            <p>Look beyond salary: benefits, equity, perks</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Applications Section -->
+    <section id="applications-section" class="section">
+      <div class="section-header">
+        <div>
+          <h2><i class="fas fa-clipboard-list"></i> My Job Applications</h2>
+          <p>Track and manage all your job applications</p>
+        </div>
+        <button class="action-btn" onclick="addApplication()">
+          <i class="fas fa-plus"></i> Add Application
+        </button>
+      </div>
+
+      <div class="applications-container">
+        <div class="applications-stats">
+          <div class="app-stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--info), var(--primary));">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            <div>
+              <h3 id="total-apps">12</h3>
+              <p>Total Applied</p>
+            </div>
+          </div>
+          <div class="app-stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--warning), var(--accent));">
+              <i class="fas fa-hourglass-half"></i>
+            </div>
+            <div>
+              <h3 id="pending-apps">8</h3>
+              <p>Pending</p>
+            </div>
+          </div>
+          <div class="app-stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--success), var(--info));">
+              <i class="fas fa-comment-dots"></i>
+            </div>
+            <div>
+              <h3 id="interview-apps">3</h3>
+              <p>Interviews</p>
+            </div>
+          </div>
+          <div class="app-stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--danger), var(--warning));">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div>
+              <h3 id="rejected-apps">1</h3>
+              <p>Rejected</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="applications-filter">
+          <button class="filter-tab active" onclick="filterApplications('all')">All</button>
+          <button class="filter-tab" onclick="filterApplications('pending')">Pending</button>
+          <button class="filter-tab" onclick="filterApplications('interview')">Interviews</button>
+          <button class="filter-tab" onclick="filterApplications('rejected')">Rejected</button>
+        </div>
+
+        <div id="applications-list" class="applications-list">
+          <!-- Applications will be loaded here -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-spinner"></div>
+    <p>AI is thinking...</p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="JS/config.js"></script>
+  <script src="JS/app.js"></script>
+</body>
+</html>
